@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiKA · AI that writes fast kernels for tiny chips</title>
+<meta name="description" content="MiKA, the Microcontroller Kernel Agent: an AI agent that writes fast, exact kernels for tiny Arm chips. 2nd Photon Cup, Westlake University.">
+<style>
+  :root { --die:#0C2925; --ink:#1B2422; --text:#22334D; --cream:#F6F1E7; --copper:#C9813A; --copper-l:#E7B47F;
+          --teal:#1FA39A; --teal-l:#9FD9D3; --teal-d:#155E57; --rule:#E2DACB; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         color:var(--text); background:#fff; line-height:1.5; }
+  header { background:var(--die); color:var(--cream); padding:28px 20px 34px; }
+  .wrap { max-width:880px; margin:0 auto; }
+  .kicker { color:var(--teal-l); font-size:13px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
+  h1 { font-size:clamp(28px,6vw,44px); line-height:1.1; margin:8px 0 6px; letter-spacing:-.01em; }
+  h1 .m { color:var(--copper-l); }
+  .sub { color:var(--teal-l); font-size:clamp(16px,3.4vw,20px); }
+  video { width:100%; border-radius:14px; display:block; margin-top:22px; background:#000; }
+  main { padding:30px 20px 10px; }
+  .finding { background:var(--cream); border-left:6px solid var(--copper); border-radius:10px; padding:18px 20px;
+             font-size:clamp(18px,3.6vw,23px); font-weight:650; color:var(--ink); }
+  .finding em { color:var(--copper); font-style:normal; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0 28px; }
+  .stat { border:1px solid var(--rule); border-radius:10px; padding:14px 12px; }
+  .stat b { display:block; font-size:clamp(26px,6vw,38px); color:var(--copper); line-height:1.1; }
+  .stat span { font-size:14px; }
+  h2 { font-size:20px; color:var(--ink); margin:26px 0 8px; padding-bottom:6px; border-bottom:2px solid var(--rule); }
+  ol { padding-left:22px; } li { margin:6px 0; }
+  .note { font-size:14px; color:#4a5a70; }
+  footer { margin-top:34px; padding:20px; border-top:1px solid var(--rule); font-size:15px; }
+  footer a { color:var(--teal-d); font-weight:600; }
+  @media (max-width:560px) { .stats { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">2nd "Photon Cup" · Westlake University</div>
+  <h1><span class="m">MiKA</span>: AI that writes fast kernels for tiny chips</h1>
+  <div class="sub">Microcontroller Kernel Agent</div>
+  <video controls playsinline preload="metadata" poster="media/film_poster.png">
+    <source src="media/film.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="media/film.mp4">Download it here</a>.
+  </video>
+</div></header>
+
+<main class="wrap">
+  <p class="finding">MiKA beat each AI model's own coding agent <em>in every layer</em> of a real AI model,
+     with exact answers on a real chip.</p>
+  <div class="stats">
+    <div class="stat"><b>1.33×</b><span>faster whole keyword-spotting model than Arm's CMSIS-NN library</span></div>
+    <div class="stat"><b>100%</b><span>of the run time: MiKA's kernels faster than the model's own agent</span></div>
+    <div class="stat"><b>0</b><span>bits changed vs the reference, in all 4,890 test clips</span></div>
+  </div>
+
+  <h2>What MiKA does</h2>
+  <p>Smart watches, earbuds and hearing aids run AI on tiny Arm Cortex-M chips. Their speed and battery life
+     depend on small, hand-tuned programs called kernels. MiKA is an AI agent that writes these kernels and
+     races each one to the limit of the real chip, with no expert in the loop.</p>
+  <ol>
+    <li><b>Think</b>: find where the time goes and form an idea.</li>
+    <li><b>Write</b>: turn the idea into C, Helium or assembly code.</li>
+    <li><b>Measure</b>: time it on a real Cortex-M85 board; every output must match the reference bit for bit.</li>
+    <li><b>Headroom</b>: compare each loop's cycles with the chip's own limit, so MiKA knows what is left to gain.</li>
+  </ol>
+
+  <h2>How we test</h2>
+  <p>Same AI model, same board, same number of tries and the same hidden tests: only the agent around the
+     model changes. Results on a keyword-spotting model (12 words, MLPerf Tiny DS-CNN) on an
+     EK-RA8M1 board (Arm Cortex-M85, 480 MHz):</p>
+  <ol>
+    <li>Claude Sonnet 5.5 with MiKA: <b>1.33×</b> the library; with Claude Code: 1.14×.</li>
+    <li>Kimi K3.1 with MiKA: <b>1.09×</b> the library; with Kimi Code: 0.81×.</li>
+  </ol>
+  <p class="note">All builds are the same model setting, timed on the board over 4,890 clips, two rounds
+     (within 0.01%). Code and the full benchmark will be released with the paper.</p>
+</main>
+
+<footer><div class="wrap">
+  <b>Youssef Ahmed</b> · Alpha College, Westlake University<br>
+  Supervisor: Huan Wang, ENCODE Lab<br>
+  Contact: <a href="mailto:Youssef@westlake.edu.cn">Youssef@westlake.edu.cn</a>
+</div></footer>
+</body>
+</html>
